@@ -18,6 +18,16 @@ While these workflows are public, they are subjected to change and not
 versioned in terms of releases. Using them from this repository directly for
 other project is possible, but not recommended for that reason.
 
+## Differences from upstream
+
+This is a fork of [hassio-addons/workflows][upstream], kept in sync by
+merging its `main` branch. It differs in one place only:
+
+- `app-deploy.yaml` and `addon-deploy.yaml` take a `publish` input that is
+  `false` by default, and `DISPATCH_TOKEN` is optional. With `publish` off,
+  a deploy builds and pushes the images but does not notify the app
+  repositories (`repository`, `repository-beta`, `repository-edge`).
+
 ## License
 
 MIT License
@@ -42,7 +52,8 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[github-actions-shield]: https://github.com/MartinKuhl/ha-workflows/actions/workflows/workflows-ci.yaml/badge.svg
-[github-actions]: https://github.com/MartinKuhl/ha-workflows/actions/workflows/workflows-ci.yaml
-[license-shield]: https://img.shields.io/github/license/MartinKuhl/ha-workflows.svg
+[github-actions-shield]: https://github.com/martinkuhl/ha-workflows/actions/workflows/workflows-ci.yaml/badge.svg
+[github-actions]: https://github.com/martinkuhl/ha-workflows/actions/workflows/workflows-ci.yaml
+[license-shield]: https://img.shields.io/github/license/martinkuhl/ha-workflows.svg
 [maintenance-shield]: https://img.shields.io/maintenance/yes/2026.svg
+[upstream]: https://github.com/hassio-addons/workflows
