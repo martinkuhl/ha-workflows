@@ -19,6 +19,6 @@ permissions:
 
 jobs:
   ci:
-    uses: ./.github/workflows/app-ci.yaml
+    uses: $/.github/workflows/app-ci.yaml
     with:
       slug: ${{ inputs.slug }}

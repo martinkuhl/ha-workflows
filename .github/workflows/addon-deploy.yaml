@@ -40,7 +40,7 @@ permissions:
 
 jobs:
   deploy:
-    uses: ./.github/workflows/app-deploy.yaml
+    uses: $/.github/workflows/app-deploy.yaml
     with:
       slug: ${{ inputs.slug }}
       repository: ${{ inputs.repository }}
