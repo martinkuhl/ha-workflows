@@ -9,6 +9,13 @@ on:
         description: Overrides the detected slug
         required: false
         type: string
+      community:
+        default: true
+        description: >-
+          Run the app linter's community checks (version "dev", build file
+          present, arches match the build file)
+        required: false
+        type: boolean
 
 permissions:
   actions: read
@@ -64,7 +71,7 @@ jobs:
       - name: 🚀 Run App Lint
         uses: frenck/action-app-linter@479f4f053b96ed00a83ce2c7d8f858e22475aa98 # v2.21.3
         with:
-          community: true
+          community: ${{ inputs.community }}
           path: "./${{ needs.information.outputs.target }}"
 
   lint-hadolint:
